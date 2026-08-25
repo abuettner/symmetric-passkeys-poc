@@ -20,7 +20,7 @@ class Authenticator:
         
         return k_enc_nonce, k_enc
     
-    def authenticate(self, domain:str, u_name:str, auth_data: bytes) -> bytes:
+    def authenticate(self, domain:str, u_name:str, challenge: bytes) -> bytes:
         k_sym = self.credentials[domain][u_name]["k_sym"]
-        auth_data_encrypted_none, auth_data_encrypted = crypto.aes_encrypt(k_sym, auth_data)
+        auth_data_encrypted_none, auth_data_encrypted = crypto.aes_encrypt(k_sym, challenge)
         return auth_data_encrypted_none, auth_data_encrypted , crypto.hash_sha256(k_sym)
