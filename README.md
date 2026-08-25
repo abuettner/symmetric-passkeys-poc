@@ -11,5 +11,5 @@ This repository contains a simple proof-of-concept (PoC) of the symmetric passke
 ## Usage 
 
 ```
-    python3 main.py
+> python3 main.py
 ```
