@@ -22,5 +22,5 @@ class Authenticator:
     
     def authenticate(self, domain:str, u_name:str, challenge: bytes) -> bytes:
         k_sym = self.credentials[domain][u_name]["k_sym"]
-        proof_nonce, proof = crypto.aes_encrypt(k_sym, challenge)
-        return proof_nonce, proof , crypto.hash_sha256(k_sym)
+        proof = crypto.mac(k_sym, challenge)
+        return proof , crypto.hash_sha256(k_sym)

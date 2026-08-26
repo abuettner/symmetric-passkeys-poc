@@ -23,10 +23,10 @@ if __name__ == "__main__":
     challenge = authServer.authenticate_user_start("john")
     
     ## Passing challenge to authenticator to create proof
-    proof_nonce, proof, h_k_sym = authDevice.authenticate("example.com", "john", challenge)
+    proof, h_k_sym = authDevice.authenticate("example.com", "john", challenge)
     
     ## Verifying the proof
-    verify = authServer.authenticate_user_end("john",h_k_sym, proof, proof_nonce)
+    verify = authServer.authenticate_user_end("john", h_k_sym, proof)
     
     if verify:
         print("Authentication successful")
