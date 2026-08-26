@@ -29,10 +29,10 @@ class Server:
         # Derive k_sym
         k_sym = crypto.aes_decrypt(h_k_sym, self.user_db[u_name]["k_enc_nonce"], self.user_db[u_name]["k_enc"])
         
-        # Derive challenge
+        # Derive challenge from proof
         challenge_decrypted = crypto.aes_decrypt(k_sym, proof_nonce, proof)
         
-        # Verify correctness of auth_data_decrypted
+        # Verify correctness of derived challenge
         if challenge_decrypted == challenge:
             return True
         
